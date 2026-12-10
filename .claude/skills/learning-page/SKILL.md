@@ -25,7 +25,8 @@ Reference build: Domain 1 lesson, `l1.html` in the "NCP-GENL Study Map" artifact
 6. **Labels.** Approach cards are labelled **APPROACH**, never "naive" or anything else that judges them. Labelling an idea as bad before the learner understands it plants doubt. The other cards are labelled PROBLEM, FIX and THE GOAL.
 7. **Make each problem convincing.** Answer the obvious "why not just…?" before the learner asks it. Example: "why not a dictionary of millions of words?" gets three reasons, each with a small visual.
 8. **Build from nothing.** Never use a term before it has been introduced. If a cost can only be measured with a later concept, say "we'll see exactly what in chapter N", then call back to it there ("Chapter 1's cost, now in numbers").
-9. **Mark new vocabulary.** The first time an important term is introduced, make it bold with a blue underline (`<b class="v">`). Later mentions are plain text. Numbers and emphasis are bold without the underline. The intro line explains the underline.
+9. **Mark new vocabulary, sparingly.** The first time an important term is introduced, make it bold with a blue underline (`<b class="nt">`; not `.v`, which the bar-chart value labels already use). Later mentions are plain text. Numbers and emphasis are bold without the underline. The intro line explains the underline.
+   Never underline numbers, values or chart labels: the learner called that overdoing it.
 10. **Check questions.** End each chapter with 2 multiple-choice questions, each with an explanation.
 11. **Stick to the syllabus.** For certs that means the repo's fact sheet and notes (`certifications/<provider>/<cert>/`). Add nothing off-syllabus. Fix the repo's errors quietly where needed.
 
