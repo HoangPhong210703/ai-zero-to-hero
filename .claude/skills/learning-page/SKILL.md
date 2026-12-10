@@ -39,7 +39,12 @@ Reference build: Domain 1 lesson, `l1.html` in the "NCP-GENL Study Map" artifact
    - In the output, replace newlines with spaces and escape `'`, backticks and `${` before putting it inside JS strings.
    - Use display math for key formulas, inline math for symbols in the text.
    - Chromium's own MathML rendering looks rough, so don't rely on it.
-11. **Check questions.** End each chapter with 2 multiple-choice questions, each with an explanation.
+11. **Check questions test understanding, not recall.** End each chapter with 2 multiple-choice questions, each with an explanation. The learner rejected questions that just repeat the text ("which family uses X?", "what is the formula?"). Each question must make the learner *use* the idea in a case the text did not show:
+   - predict an outcome ("drop the causal mask: what breaks?");
+   - apply it to a new case ("a word BPE never saw", "the same pair at positions 103/104");
+   - work out a number (KV cache ratio, Chinchilla size, does it fit in 24 GB);
+   - find a trade-off or a wrong belief (MoE saves compute, not memory).
+   Wrong options should be believable mistakes. Vary which option is correct. Use only terms already introduced.
 12. **Stick to the syllabus.** For certs that means the repo's fact sheet and notes (`certifications/<provider>/<cert>/`). Add nothing off-syllabus. Fix the repo's errors quietly where needed.
 
 ## The recurring diagram
