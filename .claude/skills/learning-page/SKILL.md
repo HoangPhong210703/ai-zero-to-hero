@@ -1,0 +1,68 @@
+---
+name: learning-page
+description: How to build a problem-driven, visual learning page (lesson) for a study domain or section, following the learner's recorded feedback. Use when making or changing learning material for a cert domain (e.g. NCP-GENL Domains 2-5) or any other subject.
+---
+
+# Learning page: the learner's rules
+
+These rules come from the learner's own feedback (NCP-GENL Domain 1 lesson, 2026-12-09 and 10).
+Apply all of them to every new section or domain. Add new feedback here as it comes in.
+
+Reference build: Domain 1 lesson, `l1.html` in the "NCP-GENL Study Map" artifact
+(slug `587ebd00-0c93-4169-8e16-9935867dbd95`). Read it with the artifact tools before building a new one, and reuse its code.
+
+## What to teach, and in what order
+
+1. **Learning material, not a cheat sheet.** Explain ideas, don't list facts. Keep a separate "Review sheet" page for facts.
+2. **Visual first.** Use a diagram wherever one is possible. Keep the text short and let the pictures do the teaching.
+3. **Top-down.** Open with the goal: the whole system as a black box (what goes in, what comes out).
+4. **Don't walk the parts left to right.** "Overview, then each component in turn" is rejected.
+5. **Problem-driven story.** In each chapter:
+   - present the simplest approach that could work;
+   - show the problem it runs into;
+   - show the fix;
+   - repeat until you reach the real design.
+6. **Labels.** Approach cards are labelled **APPROACH**, never "naive" or anything else that judges them. Labelling an idea as bad before the learner understands it plants doubt. The other cards are labelled PROBLEM, FIX and THE GOAL.
+7. **Make each problem convincing.** Answer the obvious "why not just…?" before the learner asks it. Example: "why not a dictionary of millions of words?" gets three reasons, each with a small visual.
+8. **Build from nothing.** Never use a term before it has been introduced. If a cost can only be measured with a later concept, say "we'll see exactly what in chapter N", then call back to it there ("Chapter 1's cost, now in numbers").
+9. **Mark new vocabulary.** The first time an important term is introduced, make it bold with a blue underline (`<b class="v">`). Later mentions are plain text. Numbers and emphasis are bold without the underline. The intro line explains the underline.
+10. **Check questions.** End each chapter with 2 multiple-choice questions, each with an explanation.
+11. **Stick to the syllabus.** For certs that means the repo's fact sheet and notes (`certifications/<provider>/<cert>/`). Add nothing off-syllabus. Fix the repo's errors quietly where needed.
+
+## The recurring diagram
+
+- **One diagram for the whole page**, pinned on the right. It changes at every step: parts are added, flagged, replaced or removed as problems and fixes come up.
+- **How parts are marked:**
+  - a new part: green outline plus a NEW badge;
+  - a part with a problem: red outline plus a "!" badge;
+  - a part being removed: struck through and faded for one step, then gone.
+- **Grey means a neutral approach, not "bad".**
+- **Header:** "Step N of M · Kind: title".
+- **Staged animation, about 0.7 s in total:** parts slide into place (0.5 s), new parts fade in, then the arrows, then the badges. Slower felt out of sync with the text.
+- **Mobile:** a "Show the model so far" button opens the diagram full screen. Clicking a card also opens it.
+
+## Keeping the diagram in step with the text
+
+The learner tuned each of these. Keep them unless the learner changes them again.
+
+- **Eye level** is 9/10 of the way up the screen (`innerHeight/10` from the top).
+- **Which step shows:** the active step is the last card whose top has crossed eye level.
+  - Recompute on every scroll frame (`requestAnimationFrame`), with no debounce. Debouncing desynced the diagram on fast scrolls and when scrolling back up.
+  - Don't show any eye-level line or label.
+- **Clicking a card:** show its step straight away and scroll the card to eye level. Lock the step choice until that scroll ends.
+- **Soft snap:**
+  - Starts only after scrolling has fully stopped (the `scrollend` event), and only if a card's top is within 25 px of eye level.
+  - Moves at a slow, constant speed: linear, duration 400 ms + 12 ms per px. No acceleration or deceleration.
+  - Any wheel, touch, key or mouse press cancels it.
+  - Must be subtle; a bigger range felt forced.
+- **Jitter fix:** scroll with `scrollTo({top, behavior:'instant'})`. The shared stylesheet sets `scroll-behavior:smooth`, and per-frame scrolls fight it.
+- **Reduced motion:** if the user prefers reduced motion, don't snap and jump to the card instantly.
+
+## Look
+
+- Use the "metro card" design shared with the Study Map pages (`_style.css`):
+  - Figtree 400/600/800.
+  - Red `#e6261f`, blue `#0a5cff`, amber `#d99a00`, green `#00a05a`.
+  - Light and dark themes via `light-dark()`.
+- Lay the page out as a story column with a metro-line spine (one dot per card, coloured by kind) and the pinned diagram on the right.
+- Put step-through widgets (Back/Next) and small sliders or calculators inside the cards. Before publishing, test for no page errors and no sideways scrolling at 390 px.
