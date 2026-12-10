@@ -25,6 +25,12 @@ Reference build: Domain 1 lesson, `l1.html` in the "NCP-GENL Study Map" artifact
 6. **Labels.** Approach cards are labelled **APPROACH**, never "naive" or anything else that judges them. Labelling an idea as bad before the learner understands it plants doubt. The other cards are labelled PROBLEM, FIX and THE GOAL.
 7. **Make each problem convincing.** Answer the obvious "why not just…?" before the learner asks it. Example: "why not a dictionary of millions of words?" gets three reasons, each with a small visual.
 8. **Build from nothing.** Never use a term before it has been introduced. If a cost can only be measured with a later concept, say "we'll see exactly what in chapter N", then call back to it there ("Chapter 1's cost, now in numbers").
+   This applies to every word, not just headline concepts. The learner caught these slipping through:
+   - model names (LLaMA, T5): say once, early, what they are;
+   - side jargon (unigram, pre-tokenization, batch, layer, GPU, FLOPs, FP16, activation, matrix, dot product, softmax, O(n²), context);
+   - abbreviations (MHA).
+   Explain each one in plain words where it first appears, or cut it if it isn't on the syllabus.
+   **Before publishing, dump every card's text in order and read it as a beginner would**, checking each term against what came before.
 9. **Mark new vocabulary, sparingly.** The first time an important term is introduced, make it bold with an underline in the text colour (black in light mode; never blue, which reads as a link) (`<b class="nt">`; not `.v`, which the bar-chart value labels already use). Later mentions are plain text. Numbers and emphasis are bold without the underline. The intro line explains the underline.
    Never underline numbers, values or chart labels: the learner called that overdoing it.
 10. **Check questions.** End each chapter with 2 multiple-choice questions, each with an explanation.
