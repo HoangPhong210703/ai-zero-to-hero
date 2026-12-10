@@ -60,6 +60,9 @@ Reference build: Domain 1 lesson, `l1.html` in the "NCP-GENL Study Map" artifact
   - If a new change interrupts an animation, start from where things are now, not from the last target, or they jump.
   - New parts fade in at their final spot, then their badges pop in.
 - **No legend inside the diagram panel**; the learner said it isn't needed.
+- **Arrows**: draw one arrowhead for each step into the next box. Never run a line along a box edge or through a box or label. Side paths (residual / skip connections) branch off at a dot, run in a lane outside the boxes, and rejoin at the ⊕. Split labels around the main line (e.g. "Decoder block" | "× N layers").
+- **Even spacing**: use one gap size everywhere, inside grouped blocks too. Size the diagram to fill the panel's height and centre it, with no big empty bands. Re-lay it out on resize and when the mobile sheet opens.
+- **No clipping**: before publishing, screenshot every diagram state and check every shape's bounding box against the viewBox. Badges stick out past their boxes, so leave room for them.
 - **Mobile:** a "Show the model so far" button opens the diagram full screen. Clicking a card also opens it.
 
 ## Keeping the diagram in step with the text
