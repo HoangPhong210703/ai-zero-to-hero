@@ -51,7 +51,10 @@ Reference build: Domain 1 lesson, `l1.html` in the "NCP-GENL Study Map" artifact
   - a part being removed: struck through and faded for one step, then gone.
 - **Grey means a neutral approach, not "bad".**
 - **Header:** "Step N of M · Kind: title".
-- **Staged animation, about 0.7 s in total:** parts slide into place (0.5 s), new parts fade in, then the arrows, then the badges. Slower felt out of sync with the text.
+- **One shared animation, about 0.5 s:** boxes and arrows move together in a single JS animation. The arrows are redrawn every frame from the boxes' current positions. Never hide and fade the arrows in on each change: the learner saw that as flicker.
+  - If a new change interrupts an animation, start from where things are now, not from the last target, or they jump.
+  - New parts fade in at their final spot, then their badges pop in.
+- **No legend inside the diagram panel**; the learner said it isn't needed.
 - **Mobile:** a "Show the model so far" button opens the diagram full screen. Clicking a card also opens it.
 
 ## Keeping the diagram in step with the text
@@ -62,7 +65,7 @@ The learner tuned each of these. Keep them unless the learner changes them again
 - **Which step shows:** the active step is the last card whose top has crossed eye level.
   - Recompute on every scroll frame (`requestAnimationFrame`), with no debounce. Debouncing desynced the diagram on fast scrolls and when scrolling back up.
   - Don't show any eye-level line or label.
-- **Clicking a card:** show its step straight away and scroll the card to eye level. Lock the step choice until that scroll ends.
+- **Clicking a card:** show its step straight away and scroll the card to eye level. Lock the step choice until that scroll ends. A per-frame scroll fires `scrollend` many times, so only release the lock when no glide is running; otherwise the diagram flips through the steps in between.
 - **Soft snap:**
   - Starts only after scrolling has fully stopped (the `scrollend` event), and only if a card's top is within 25 px of eye level.
   - Moves at a slow, constant speed: linear, duration 400 ms + 12 ms per px. No acceleration or deceleration.
