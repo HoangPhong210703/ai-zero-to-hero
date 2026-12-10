@@ -33,8 +33,14 @@ Reference build: Domain 1 lesson, `l1.html` in the "NCP-GENL Study Map" artifact
    **Before publishing, dump every card's text in order and read it as a beginner would**, checking each term against what came before.
 9. **Mark new vocabulary, sparingly.** The first time an important term is introduced, make it bold with an underline in the text colour (black in light mode; never blue, which reads as a link) (`<b class="nt">`; not `.v`, which the bar-chart value labels already use). Later mentions are plain text. Numbers and emphasis are bold without the underline. The intro line explains the underline.
    Never underline numbers, values or chart labels: the learner called that overdoing it.
-10. **Check questions.** End each chapter with 2 multiple-choice questions, each with an explanation.
-11. **Stick to the syllabus.** For certs that means the repo's fact sheet and notes (`certifications/<provider>/<cert>/`). Add nothing off-syllabus. Fix the repo's errors quietly where needed.
+10. **Typeset formulas as LaTeX.**
+   - Render with KaTeX at build time (`output:'html'`).
+   - Ship `katex.min.css` and the woff2 fonts as artifact files (`katex/`).
+   - In the output, replace newlines with spaces and escape `'`, backticks and `${` before putting it inside JS strings.
+   - Use display math for key formulas, inline math for symbols in the text.
+   - Chromium's own MathML rendering looks rough, so don't rely on it.
+11. **Check questions.** End each chapter with 2 multiple-choice questions, each with an explanation.
+12. **Stick to the syllabus.** For certs that means the repo's fact sheet and notes (`certifications/<provider>/<cert>/`). Add nothing off-syllabus. Fix the repo's errors quietly where needed.
 
 ## The recurring diagram
 
