@@ -10,6 +10,7 @@ Apply all of them to every new section or domain. Add new feedback here as it co
 
 Reference build: Domain 1 lesson, `l1.html` in the "NCP-GENL Study Map" artifact
 (slug `587ebd00-0c93-4169-8e16-9935867dbd95`). Read it with the artifact tools before building a new one, and reuse its code.
+Domain 2 (`l2.html`, same artifact) uses a more general version of the diagram engine (`Diag`): each step lists `rows` of parts (one row can hold several, e.g. a row of GPUs), `sides`, one dashed `group` (labels split around the centre line, optional stacked copies), `links` between parts in a row, and a feedback `loop`. Parts can be boxes, GPUs with a memory bar, or 8-GPU servers. Reuse it when the recurring picture is not a single vertical stack.
 
 ## What to teach, and in what order
 
