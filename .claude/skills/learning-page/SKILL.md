@@ -91,4 +91,5 @@ The learner tuned each of these. Keep them unless the learner changes them again
   - Light and dark themes via `light-dark()`.
 - Lay the page out as a story column with a metro-line spine (one dot per card, coloured by kind) and the pinned diagram on the right.
 - No coloured accent bars (e.g. a thick red left border on callouts): the learner finds them ugly. Callouts are plain soft-grey rounded boxes.
+- A **Settings** gear at the top right of the nav sets the text column's width (Narrow 560 / Normal 700 / Wide 900 px, or a slider from 480 to 1100). It is saved in the browser and is the same for every lesson. The diagram stays 440 px wide. Paragraphs in the story column have no `68ch` cap, so they fill the chosen width. The gear is hidden below 1000 px. The code is in `scratchpad/tw_inject.py`; include it in new lessons.
 - Put step-through widgets (Back/Next) and small sliders or calculators inside the cards. Before publishing, test for no page errors and no sideways scrolling at 390 px.
