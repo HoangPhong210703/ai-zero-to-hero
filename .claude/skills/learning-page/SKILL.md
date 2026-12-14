@@ -63,6 +63,7 @@ Domain 2 (`l2.html`, same artifact) uses a more general version of the diagram e
 - **No legend inside the diagram panel**; the learner said it isn't needed.
 - **Arrows**: draw one arrowhead for each step into the next box. Never run a line along a box edge or through a box or label. Side paths (residual / skip connections) branch off at a dot, run in a lane outside the boxes, and rejoin at the ⊕. Split labels around the main line (e.g. "Decoder block" | "× N layers").
 - **Even spacing**: use one gap size everywhere, inside grouped blocks too. Size the diagram to fill the panel's height and centre it, with no big empty bands. Re-lay it out on resize and when the mobile sheet opens.
+- **Zoom to fit**: each step works out how wide its parts are (boxes, side boxes, loop lane, group frame and label). It then sets the view to that width, at least 260 units, so a step with few parts shows up to about 1.7× larger. The view zooms out as parts are added. The layout height follows the zoomed width, so the even spacing still fills the panel. The view box moves with the same 0.5 s animation as the boxes. The code is in `scratchpad/zoom_patch.py`. Wrap the whole aspect expression in brackets before dividing by the zoom.
 - **No clipping**: before publishing, screenshot every diagram state and check every shape's bounding box against the viewBox. Badges stick out past their boxes, so leave room for them.
 - **Mobile:** a "Show the model so far" button opens the diagram full screen. Clicking a card also opens it.
 
