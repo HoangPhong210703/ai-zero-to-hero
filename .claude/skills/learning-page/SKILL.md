@@ -46,6 +46,13 @@ Domain 2 (`l2.html`, same artifact) uses a more general version of the diagram e
    - work out a number (KV cache ratio, Chinchilla size, does it fit in 24 GB);
    - find a trade-off or a wrong belief (MoE saves compute, not memory).
    Wrong options should be believable mistakes. Vary which option is correct. Use only terms already introduced.
+   **The answer must not stand out** (learner, 2026-12-16). The correct option had been the longest in 81% of questions, and some wrong options named things the lesson never taught.
+   - All options are the same length and shape: short claims in the same form. The reasoning goes in the explanation, never in the option.
+   - Wrong options come from real mistakes: a forgotten term, the wrong step, two taught ideas mixed up, or a fix from another chapter applied to the wrong problem.
+   - Every term in every option must already appear in the lesson before that question. Never put a new fact in a wrong option.
+   - No giveaway words (Nothing / Only / Always / Never) and no silly options.
+   - Shuffle the option order at render time, and keep `data-k` as the original index.
+   - Gate: `scratchpad/mcqlint.js` fails a question when the correct option is more than 1.2× the average length of the others. It fails a domain when the correct option is the longest in more than 35% of its questions.
 12. **Stick to the syllabus.** For certs that means the repo's fact sheet and notes (`certifications/<provider>/<cert>/`). Add nothing off-syllabus. Fix the repo's errors quietly where needed.
 
 ## The recurring diagram
