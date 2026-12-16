@@ -73,7 +73,8 @@ Domain 2 (`l2.html`, same artifact) uses a more general version of the diagram e
     - Kept parts move and resize (22–77%).
     - New parts grow in place (62–100%).
     - Badges pop at 0.85 s.
-  - Side boxes keep a fixed width. A box with a side neighbour never grows, or it would cover the side box.
+  - Side boxes keep a fixed width and never grow, not even when new, or they cover their arrow. A box with a side neighbour never grows either, or it would cover the side box.
+  - In tight layouts, use a smaller growth: 1.1× inside a decoder frame (the frame widens with its widest part), and 1.06× in two-column layouts.
   - Respect `prefers-reduced-motion`.
 - **No clipping**: before publishing, screenshot every diagram state and check every shape's bounding box against the viewBox. Badges stick out past their boxes, so leave room for them.
 - **Mobile:** a "Show the model so far" button opens the diagram full screen. Clicking a card also opens it.
