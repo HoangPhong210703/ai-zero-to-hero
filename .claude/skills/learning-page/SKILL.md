@@ -64,6 +64,17 @@ Domain 2 (`l2.html`, same artifact) uses a more general version of the diagram e
 - **Arrows**: draw one arrowhead for each step into the next box. Never run a line along a box edge or through a box or label. Side paths (residual / skip connections) branch off at a dot, run in a lane outside the boxes, and rejoin at the ⊕. Split labels around the main line (e.g. "Decoder block" | "× N layers").
 - **Even spacing**: use one gap size everywhere, inside grouped blocks too. Size the diagram to fill the panel's height and centre it, with no big empty bands. Re-lay it out on resize and when the mobile sheet opens.
 - **Zoom to fit**: each step works out how wide its parts are (boxes, side boxes, loop lane, group frame and label). It then sets the view to that width, at least 260 units, so a step with few parts shows up to about 1.7× larger. The view zooms out as parts are added. The layout height follows the zoomed width, so the even spacing still fills the panel. The view box moves with the same 0.5 s animation as the boxes. The code is in `scratchpad/zoom_patch.py`. Wrap the whole aspect expression in brackets before dividing by the zoom.
+- **Dynamic parts, not just zoom** (learner, 2026-12-14: "resize node, shorten, lengthen arrows"). Based on focus + context, staged animated transitions (Heer & Robertson 2007), and keeping the mental map (Archambault & Purchase):
+  - Parts marked new, problem or gone grow 1.14×.
+  - When the gaps would drop below about 34 units, the other parts drop their subtitle and shrink. GPU and server boxes keep their size.
+  - The gaps stay even, so the arrows lengthen and shorten to fit.
+  - The transition runs in stages over 950 ms:
+    - Exits fade out (0.25 s).
+    - Kept parts move and resize (22–77%).
+    - New parts grow in place (62–100%).
+    - Badges pop at 0.85 s.
+  - Side boxes keep a fixed width. A box with a side neighbour never grows, or it would cover the side box.
+  - Respect `prefers-reduced-motion`.
 - **No clipping**: before publishing, screenshot every diagram state and check every shape's bounding box against the viewBox. Badges stick out past their boxes, so leave room for them.
 - **Mobile:** a "Show the model so far" button opens the diagram full screen. Clicking a card also opens it.
 
