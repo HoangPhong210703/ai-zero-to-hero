@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>One-sentence claim the diagram makes</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="418" rx="12" fill="#fff" stroke="#e6e6e6"/>
+
+  <!-- Legend (only if colour means something) -->
+  <g font-size="11" fill="#666">
+    <rect x="24" y="20" width="14" height="14" rx="3" fill="#eaf2fe" stroke="#5b8def"/><text x="44" y="31">Core</text>
+    <rect x="110" y="20" width="14" height="14" rx="3" fill="#ecf6ec" stroke="#5fb565"/><text x="130" y="31">Owned by user</text>
+    <rect x="240" y="20" width="14" height="14" rx="3" fill="#f4f4f4" stroke="#a8a8a8"/><text x="260" y="31">External</text>
+  </g>
+
+  <!-- Zone -->
+  <rect x="24" y="52" width="560" height="150" rx="8" fill="#fafafa" stroke="#dcdcdc"/>
+  <text x="38" y="72" font-size="12" font-weight="600" fill="#333">Zone title</text>
+
+  <!-- Component: title + subtitle -->
+  <rect x="40" y="86" width="250" height="56" rx="6" fill="#eaf2fe" stroke="#5b8def" stroke-width="1.2"/>
+  <text x="165" y="108" font-size="12.5" font-weight="500" fill="#1f4fbf" text-anchor="middle">Component A</text>
+  <text x="165" y="126" font-size="10" fill="#666" text-anchor="middle">what it does, briefly</text>
+
+  <rect x="310" y="86" width="250" height="56" rx="6" fill="#ecf6ec" stroke="#5fb565" stroke-width="1.2"/>
+  <text x="435" y="108" font-size="12.5" font-weight="500" fill="#1e6b2a" text-anchor="middle">Component B</text>
+  <text x="435" y="126" font-size="10" fill="#666" text-anchor="middle">what it does, briefly</text>
+
+  <!-- External -->
+  <rect x="680" y="86" width="250" height="56" rx="6" fill="#f4f4f4" stroke="#a8a8a8" stroke-width="1.2"/>
+  <text x="805" y="118" font-size="12.5" font-weight="500" fill="#444" text-anchor="middle">External system</text>
+
+  <!-- Labelled arrow (label beside the line, never on it) -->
+  <line x1="560" y1="114" x2="678" y2="114" stroke="#888" stroke-width="1.2" marker-end="url(#arr)"/>
+  <text x="619" y="106" font-size="10" fill="#555" text-anchor="middle">calls API</text>
+
+  <!-- Footnote -->
+  <text x="24" y="400" font-size="10" fill="#888">Based on: source of the facts shown.</text>
+</svg>
