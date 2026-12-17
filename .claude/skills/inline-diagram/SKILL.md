@@ -1,11 +1,11 @@
 ---
 name: inline-diagram
-description: Draw a clean architecture / system / flow diagram as a hand-written SVG in the "claude.ai visual" style (zones, colour by owner or role, legend row, labelled arrows), check it renders without overlaps, and show it inline with SendUserFile. Use whenever the user asks for a diagram, a visual, "draw it", or an explanation of a complex system in Claude Code, instead of ASCII art, Mermaid or an HTML artifact.
+description: Draw a clean architecture / system / flow diagram as a hand-written SVG in the "claude.ai visual" style (zones, colour by owner or role, legend row, labelled arrows), check it renders without overlaps, and show it inline as a PNG with SendUserFile. Use whenever the user asks for a diagram, a visual, "draw it", or an explanation of a complex system in Claude Code, instead of ASCII art, Mermaid or an HTML artifact.
 ---
 
 # Inline diagram
 
-Claude Code has no built-in inline visual tool, but the claude.ai chat does. This skill copies that tool's look. Write one SVG file, check it, then send it with `SendUserFile` (`display: "render"`). The app shows it inline in the side panel. Do not make an HTML artifact. Do not use Mermaid: the app may show it as code. Do not stop at ASCII art when the user asked for a diagram.
+Claude Code has no built-in inline visual tool, but the claude.ai chat does. This skill copies that tool's look. Write one SVG file, check it, then send its PNG with `SendUserFile` (`display: "render"`) so it shows inline in the chat. Do not make an HTML artifact. Do not use Mermaid: the app may show it as code. Do not stop at ASCII art when the user asked for a diagram.
 
 ## Workflow
 
@@ -19,7 +19,9 @@ Claude Code has no built-in inline visual tool, but the claude.ai chat does. Thi
    - anything outside the viewBox.
    Fix each problem and run it again until it prints `OK`.
 4. **Look at the PNG** with Read. Fix anything that looks crowded, such as labels touching arrows, or uneven gaps.
-5. **Send it:** `SendUserFile({files:[<svg>], display:"render", status:"normal"})`. If the user has several diagrams, send them all in one call. Then write a short reply that gives the point of each diagram in one line. Don't describe the diagram box by box.
+5. **Show it inline: send the PNG, not the SVG.** Call `SendUserFile({files:[<png>, ...], display:"render", status:"normal"})` with the 2× PNGs that `check.js` wrote. The chat previews images inline, but an SVG only opens in the side panel. Send every diagram of the answer in one call, in reading order, and never re-send the same diagram as an SVG.
+   - Send the SVG as well only if the user asks for the editable source (`display:"attach"`).
+   - Then write a short reply that gives the point of each diagram in one line, numbered to match the images. Don't describe a diagram box by box.
 
 ## Style (match the claude.ai visual)
 
